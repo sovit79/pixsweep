@@ -41,6 +41,7 @@ fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val photos by vm.photos.collectAsStateWithLifecycle()
     val pending = photos.filter { it.pendingTrash }
+    androidx.activity.compose.BackHandler { onBack() }
 
     var showDenied by remember { mutableStateOf(false) }
     val trashLauncher = rememberLauncherForActivityResult(

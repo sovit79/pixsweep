@@ -36,6 +36,7 @@ fun DoneScreen(
     val context = LocalContext.current
     val stats by vm.stats.collectAsStateWithLifecycle()
     var adShown by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler { onHome() }
 
     // Interstitial after a cleanup session (free tier only), once per visit here.
     LaunchedEffect(Unit) {

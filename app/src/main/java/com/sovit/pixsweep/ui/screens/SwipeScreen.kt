@@ -52,6 +52,7 @@ fun SwipeScreen(
     val swipes by vm.sessionSwipes.collectAsStateWithLifecycle()
     val stats by vm.stats.collectAsStateWithLifecycle()
 
+    androidx.activity.compose.BackHandler { onExit() }
     LaunchedEffect(queue, swipes) { if (queue.isEmpty() && swipes > 0) onExit() }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
