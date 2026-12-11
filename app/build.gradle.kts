@@ -14,13 +14,13 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.sovit.pixsweep"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.sovit.pixsweep"
         minSdk = 29
-        targetSdk = 35
-        versionCode = 1
+        targetSdk = 36
+        versionCode = 3
         versionName = "1.0.0"
         // AdMob official test IDs until real units are created in the AdMob console.
         buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-3940256099942544~3347511713\"")
@@ -81,7 +81,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    implementation("com.android.billingclient:billing-ktx:8.0.0")
     implementation("com.google.android.gms:play-services-ads:23.6.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation(composeBom)

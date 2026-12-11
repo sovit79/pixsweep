@@ -11,6 +11,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.android.billingclient.api.PendingPurchasesParams
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,7 +48,9 @@ class BillingManager(private val context: Context) {
             .setListener(
                 PurchasesUpdatedListener { _, purchases -> purchases?.let { handlePurchases(it) } }
             )
-            .enablePendingPurchases()
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
+            )
             .build()
         billingClient?.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(billingResult: BillingResult) {
@@ -71,10 +74,11 @@ class BillingManager(private val context: Context) {
                     .setProductId(PRODUCT_LIFETIME).setProductType(BillingClient.ProductType.INAPP).build()
             )
         ).build()
-        billingClient?.queryProductDetailsAsync(params) { _, details ->
+        billingClient?.queryProductDetailsAsync(params) { _, result ->
             // Prefer lifetime for one-tap UX; the paywall sheet can list both later.
-            productDetails = details.firstOrNull { it.productId == PRODUCT_LIFETIME }
-                ?: details.firstOrNull()
+            val list = result.productDetailsList ?: emptyList()
+            productDetails = list.firstOrNull { it.productId == PRODUCT_LIFETIME }
+                ?: list.firstOrNull()
             onReady?.invoke()
         }
     }
