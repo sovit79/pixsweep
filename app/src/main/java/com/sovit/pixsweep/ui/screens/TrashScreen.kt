@@ -40,6 +40,7 @@ import com.sovit.pixsweep.util.formatBytes
 fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val photos by vm.photos.collectAsStateWithLifecycle()
+    val premium by vm.premium.collectAsStateWithLifecycle()
     val pending = photos.filter { it.pendingTrash }
     androidx.activity.compose.BackHandler { onBack() }
 
@@ -148,5 +149,8 @@ fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
                 )
             }
         }
+    }
+    if (!premium) {
+        com.sovit.pixsweep.ui.AdBanner()
     }
 }

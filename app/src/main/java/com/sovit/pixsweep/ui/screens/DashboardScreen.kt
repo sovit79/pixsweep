@@ -42,8 +42,10 @@ fun DashboardScreen(
     onPremium: () -> Unit
 ) {
     val stats by vm.stats.collectAsStateWithLifecycle()
+    val premium by vm.premium.collectAsStateWithLifecycle()
+    Column(Modifier.fillMaxSize()) {
     Column(
-        Modifier.fillMaxSize()
+        Modifier.weight(1f)
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
@@ -147,7 +149,17 @@ fun DashboardScreen(
                 }
             }
         }
+        Spacer(Modifier.height(18.dp))
+        if (!premium) {
+            Text(
+                stringResource(R.string.quota_left, vm.smartQuotaLeft()),
+                fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(12.dp))
+        }
         Spacer(Modifier.height(30.dp))
+    }
+    if (!premium) com.sovit.pixsweep.ui.AdBanner()
     }
 }
 

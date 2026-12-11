@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sovit.pixsweep.AppViewModel
+import com.sovit.pixsweep.Category
 import com.sovit.pixsweep.analyze.AnalysisWorker
 import com.sovit.pixsweep.hasPermission
 import com.sovit.pixsweep.ui.screens.DashboardScreen
@@ -48,6 +49,8 @@ fun AppRoot(vm: AppViewModel) {
 @Composable
 private fun ScreenContent(vm: AppViewModel, screen: Screen, setScreen: (Screen) -> Unit) {
     val progress by vm.progress.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var quotaBlocked by remember { mutableStateOf<Pair<Category, String?>?>(null) }
 
     // auto-advance indexing -> dashboard when analysis finishes
     LaunchedEffect(progress, screen) {
@@ -68,8 +71,13 @@ private fun ScreenContent(vm: AppViewModel, screen: Screen, setScreen: (Screen) 
         Screen.DASHBOARD -> DashboardScreen(
             vm = vm,
             onSwipe = { category, month ->
-                vm.buildQueue(category, month)
-                setScreen(Screen.SWIPE)
+                val smart = category == Category.SIMILAR || category == Category.BLURRY
+                if (vm.tryConsumeSmart(smart)) {
+                    vm.buildQueue(category, month)
+                    setScreen(Screen.SWIPE)
+                } else {
+                    quotaBlocked = category to month
+                }
             },
             onTrash = { setScreen(Screen.TRASH) },
             onPremium = { vm.billing.debugUnlock() } // replaced by paywall sheet in v1.1
@@ -87,6 +95,29 @@ private fun ScreenContent(vm: AppViewModel, screen: Screen, setScreen: (Screen) 
             onGoTrash = { setScreen(Screen.TRASH) }
         )
         Screen.TRASH -> TrashScreen(vm, onBack = { setScreen(Screen.DASHBOARD) })
+    }
+
+    quotaBlocked?.let { (category, month) ->
+        QuotaDialog(
+            quotaLeft = vm.smartQuotaLeft(),
+            onWatchAd = {
+                quotaBlocked = null
+                com.sovit.pixsweep.ads.AdsManager.get(context).showRewarded(
+                    context as? androidx.activity.ComponentActivity,
+                    onReward = {
+                        vm.grantReward()
+                        vm.buildQueue(category, month)
+                        setScreen(Screen.SWIPE)
+                    },
+                    onDismissed = { }
+                )
+            },
+            onPremium = {
+                quotaBlocked = null
+                vm.billing.debugUnlock()
+            },
+            onDismiss = { quotaBlocked = null }
+        )
     }
 }
 

@@ -34,7 +34,7 @@ class BillingManager(private val context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private val _premium = MutableStateFlow(
-        BuildConfig.PREMIUM_BYPASS || prefs.getBoolean(KEY_UNLOCKED, false)
+        prefs.getBoolean(KEY_UNLOCKED, false) // debug builds: unlock via dashboard button (debugUnlock)
     )
     val premium: StateFlow<Boolean> = _premium.asStateFlow()
 

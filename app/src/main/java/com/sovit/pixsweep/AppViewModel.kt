@@ -106,6 +106,35 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
 
+    // ---- daily smart-group quota (free tier; premium unlimited) ----
+    private val quotaPrefs = app.getSharedPreferences("pixsweep_quota", android.content.Context.MODE_PRIVATE)
+
+    private fun today(): String = java.time.LocalDate.now().toString()
+
+    /** Remaining free smart sessions (유사/흐린) today; premium -> Int.MAX. */
+    fun smartQuotaLeft(): Int {
+        if (premium.value) return Int.MAX_VALUE
+        val day = quotaPrefs.getString("day", null)
+        if (day != today()) return FREE_DAILY_GROUPS
+        return quotaPrefs.getInt("left", FREE_DAILY_GROUPS)
+    }
+
+    /** True if the session may start now (consumes one quota for free users). */
+    fun tryConsumeSmart(isSmartCategory: Boolean): Boolean {
+        if (!isSmartCategory || premium.value) return true
+        val left = smartQuotaLeft()
+        if (left <= 0) return false
+        quotaPrefs.edit().putString("day", today())
+            .putInt("left", left - 1).apply()
+        return true
+    }
+
+    /** Rewarded video watched -> +REWARD_GROUPS sessions today. */
+    fun grantReward() {
+        quotaPrefs.edit().putString("day", today())
+            .putInt("left", smartQuotaLeft() + REWARD_GROUPS).apply()
+    }
+
     // ---- swipe session ----
     private val _queue = MutableStateFlow<List<QueueItem>>(emptyList())
     val queue: StateFlow<List<QueueItem>> = _queue.asStateFlow()
@@ -192,5 +221,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         const val BLUR_CUTOFF = 110f
+        const val FREE_DAILY_GROUPS = 2
+        const val REWARD_GROUPS = 3
     }
 }

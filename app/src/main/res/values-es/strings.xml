@@ -29,4 +29,9 @@
     <string name="session_done">Liberaste %1$s en esta sesión</string>
     <string name="review_trash">Revisa antes de borrar — las fotos van a la Papelera del sistema y se pueden recuperar.</string>
     <string name="select_more_photos">Añadir más fotos</string>
+    <string name="quota_title">Gratuitos diarios agotados</string>
+    <string name="quota_body">Mira un vídeo corto para sumar +3 sesiones hoy, o hazte Premium sin límites ni anuncios.</string>
+    <string name="watch_ad">Ver vídeo · +3</string>
+    <string name="go_premium_adfree">Premium sin anuncios</string>
+    <string name="quota_left">Limpieza inteligente restante hoy: %1$d</string>
 </resources>

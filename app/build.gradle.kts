@@ -22,9 +22,11 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
-        // AdMob official test IDs until real ones are created in the AdMob console.
+        // AdMob official test IDs until real units are created in the AdMob console.
         buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-3940256099942544~3347511713\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
+        buildConfigField("String", "ADMOB_BANNER", "\"ca-app-pub-3940256099942544/6300978111\"")
+        buildConfigField("String", "ADMOB_REWARDED", "\"ca-app-pub-3940256099942544/5224199913\"")
         buildConfigField("boolean", "PREMIUM_BYPASS", "false")
     }
 
