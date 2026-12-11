@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixSweep</string>
+    <string name="tagline">Desliza y libera espacio</string>
+    <string name="get_started">Empezar</string>
+    <string name="grant_photos">Permitir acceso a fotos</string>
+    <string name="permission_body">PixSweep nunca sube tus fotos. Todo el análisis ocurre en el dispositivo.</string>
+    <string name="indexing">Escaneando la galería…</string>
+    <string name="analyzing">Analizando fotos… %1$d / %2$d</string>
+    <string name="dashboard">Panel</string>
+    <string name="reclaimable">Puedes recuperar</string>
+    <string name="similar_photos">Fotos similares y ráfagas</string>
+    <string name="blurry_photos">Fosas borrosas</string>
+    <string name="screenshots">Capturas de pantalla</string>
+    <string name="by_month">Por mes</string>
+    <string name="start_swiping">Empezar a deslizar</string>
+    <string name="undo">Deshacer</string>
+    <string name="trash">Papelera</string>
+    <string name="empty_trash">Mover %1$d a la Papelera</string>
+    <string name="trash_empty">La papelera está vacía</string>
+    <string name="restore">Restaurar</string>
+    <string name="saved_so_far">Ganado en esta sesión</string>
+    <string name="groups">%1$d grupos</string>
+    <string name="photos_n">%1$d fotos</string>
+    <string name="best_shot">Mejor</string>
+    <string name="premium">Hazte Premium</string>
+    <string name="premium_body">Limpieza inteligente ilimitada, vídeos y sin anuncios.</string>
+    <string name="done">¡Listo!</string>
+    <string name="session_done">Liberaste %1$s en esta sesión</string>
+    <string name="review_trash">Revisa antes de borrar — las fotos van a la Papelera del sistema y se pueden recuperar.</string>
+    <string name="select_more_photos">Añadir más fotos</string>
+</resources>

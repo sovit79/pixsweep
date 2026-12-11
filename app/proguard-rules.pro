@@ -1,0 +1,2 @@
+-keep class com.sovit.pixsweep.data.** { *; }
+-dontwarn com.google.android.gms.**

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixSweep</string>
+    <string name="tagline">スワイプでギャラリー整理</string>
+    <string name="get_started">はじめる</string>
+    <string name="grant_photos">写真へのアクセスを許可</string>
+    <string name="permission_body">PixSweepは写真をアップロードしません。すべての解析はこの端末内で行われます。</string>
+    <string name="indexing">ギャラリーをスキャン中…</string>
+    <string name="analyzing">写真を解析中… %1$d / %2$d</string>
+    <string name="dashboard">ダッシュボード</string>
+    <string name="reclaimable">整理できる容量</string>
+    <string name="similar_photos">類似・連写写真</string>
+    <string name="blurry_photos">ブレた写真</string>
+    <string name="screenshots">スクリーンショット</string>
+    <string name="by_month">月別整理</string>
+    <string name="start_swiping">スワイプ開始</string>
+    <string name="undo">戻す</string>
+    <string name="trash">ごみ箱</string>
+    <string name="empty_trash">%1$d枚をごみ箱へ</string>
+    <string name="trash_empty">ごみ箱は空です</string>
+    <string name="restore">復元</string>
+    <string name="saved_so_far">このセッションで確保</string>
+    <string name="groups">%1$dグループ</string>
+    <string name="photos_n">%1$d枚</string>
+    <string name="best_shot">ベスト</string>
+    <string name="premium">プレミアム</string>
+    <string name="premium_body">スマート整理し放題、動画スワイプ、広告なし。</string>
+    <string name="done">完了!</string>
+    <string name="session_done">このセッションで%1$sを整理しました</string>
+    <string name="review_trash">削除前に確認 — 写真はシステムのゴミ箱に入り復元できます。</string>
+    <string name="select_more_photos">写真を追加選択</string>
+</resources>

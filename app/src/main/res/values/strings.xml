@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixSweep</string>
+    <string name="tagline">Swipe. Sweep. Space saved.</string>
+    <string name="get_started">Get started</string>
+    <string name="grant_photos">Allow photo access</string>
+    <string name="permission_body">PixSweep never uploads your photos. All analysis runs on this device.</string>
+    <string name="indexing">Scanning your gallery…</string>
+    <string name="analyzing">Analyzing photos… %1$d / %2$d</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="reclaimable">You can reclaim</string>
+    <string name="similar_photos">Similar &amp; burst shots</string>
+    <string name="blurry_photos">Blurry photos</string>
+    <string name="screenshots">Screenshots</string>
+    <string name="by_month">Clean by month</string>
+    <string name="start_swiping">Start swiping</string>
+    <string name="undo">Undo</string>
+    <string name="trash">Trash</string>
+    <string name="empty_trash">Move %1$d to Trash</string>
+    <string name="trash_empty">Trash is empty</string>
+    <string name="restore">Restore</string>
+    <string name="saved_so_far">Saved this session</string>
+    <string name="groups">%1$d groups</string>
+    <string name="photos_n">%1$d photos</string>
+    <string name="best_shot">Best</string>
+    <string name="premium">Go Premium</string>
+    <string name="premium_body">Unlimited smart cleanup, video swiping, no ads.</string>
+    <string name="done">Done!</string>
+    <string name="session_done">You cleared %1$s from this session</string>
+    <string name="review_trash">Review before deleting — photos go to the system Trash and can be recovered.</string>
+    <string name="select_more_photos">Add more photos</string>
+</resources>

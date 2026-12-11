@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- photo card -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,32 h40 a4,4 0 0 1 4,4 v36 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 v-36 a4,4 0 0 1 4,-4 z" />
+    <path android:fillColor="#FF5C8A" android:pathData="M44,44 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <path android:fillColor="#6C4BD8" android:pathData="M34,72 l14,-16 l10,10 l8,-8 l8,14 z" />
+    <!-- swipe arrow -->
+    <path android:strokeColor="#00E5A0" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M60,88 h18 M72,82 l7,6 l-7,6" />
+</vector>
