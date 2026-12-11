@@ -30,8 +30,8 @@
     <string name="review_trash">Review before deleting — photos go to the system Trash and can be recovered.</string>
     <string name="select_more_photos">Add more photos</string>
     <string name="quota_title">Daily free groups used up</string>
-    <string name="quota_body">Watch a short video to unlock +3 more cleanup sessions today, or go Premium for unlimited, ad-free cleanup.</string>
-    <string name="watch_ad">Watch video · +3</string>
+    <string name="quota_body">Watch a short video to unlock +10 more cleanup sessions today, or go Premium for unlimited, ad-free cleanup.</string>
+    <string name="watch_ad">Watch video · +10</string>
     <string name="go_premium_adfree">Remove all ads with Premium</string>
     <string name="quota_left">Smart cleanup left today: %1$d</string>
 </resources>

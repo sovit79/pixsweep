@@ -222,6 +222,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         const val BLUR_CUTOFF = 110f
         const val FREE_DAILY_GROUPS = 2
-        const val REWARD_GROUPS = 3
+        const val REWARD_GROUPS = 10
     }
 }
