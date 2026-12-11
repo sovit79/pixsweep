@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BlurOn
+import androidx.compose.material.icons.filled.Collections
 import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Schedule
@@ -105,6 +106,15 @@ fun DashboardScreen(
         Spacer(Modifier.height(14.dp))
 
         CategoryCard(
+            icon = Icons.Default.Collections,
+            title = stringResource(R.string.general_title),
+            subtitle = stringResource(R.string.photos_n, stats.generalCount)
+                    + " · " + formatBytes(stats.generalBytes)
+                    + " · " + stringResource(R.string.general_unlimited),
+            smart = false,
+            onClick = { onSwipe(Category.GENERAL, null) }
+        )
+        CategoryCard(
             icon = Icons.Default.PhotoLibrary,
             title = stringResource(R.string.similar_photos),
             subtitle = stringResource(R.string.groups, stats.similarGroups)
@@ -168,6 +178,7 @@ private fun CategoryCard(
     icon: ImageVector,
     title: String,
     subtitle: String,
+    smart: Boolean = true,
     onClick: () -> Unit
 ) {
     Card(
@@ -187,7 +198,9 @@ private fun CategoryCard(
                 Text(subtitle, fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Icon(Icons.Default.AutoAwesome, null, tint = BrandGreen, modifier = Modifier.size(20.dp))
+            if (smart) Icon(Icons.Default.AutoAwesome, null, tint = BrandGreen, modifier = Modifier.size(20.dp))
+            else Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

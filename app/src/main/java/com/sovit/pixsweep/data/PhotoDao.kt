@@ -52,6 +52,12 @@ interface PhotoDao {
 
     @Query("SELECT media_id FROM photo_analysis")
     suspend fun allIds(): List<Long>
+
+    @Query("SELECT COUNT(*) FROM photo_analysis WHERE is_reviewed = 0")
+    suspend fun countUnreviewed(): Int
+
+    @Query("SELECT COALESCE(SUM(size_bytes), 0) FROM photo_analysis WHERE is_reviewed = 0")
+    suspend fun sumUnreviewedBytes(): Long
 }
 
 data class PhotoRow(

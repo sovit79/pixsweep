@@ -34,4 +34,9 @@
     <string name="watch_ad">Ver vídeo · +10</string>
     <string name="go_premium_adfree">Premium sin anuncios</string>
     <string name="quota_left">Limpieza inteligente restante hoy: %1$d</string>
+    <string name="general_title">Limpiar todas las fotos</string>
+    <string name="general_unlimited">sin límite</string>
+    <string name="notify_channel">Recordatorios de limpieza</string>
+    <string name="notify_title">Tu galería necesita un repaso</string>
+    <string name="notify_body">%1$d fotos sin revisar — puedes liberar unos %2$s ahora</string>
 </resources>

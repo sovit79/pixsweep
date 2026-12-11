@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-enum class Category { SIMILAR, BLURRY, SCREENSHOTS, MONTH }
+enum class Category { SIMILAR, BLURRY, SCREENSHOTS, MONTH, GENERAL }
 
 data class MonthBucket(val label: String, val count: Int, val bytes: Long)
 
@@ -32,6 +32,8 @@ data class Stats(
     val screenshotBytes: Long = 0,
     val pendingCount: Int = 0,
     val pendingBytes: Long = 0,
+    val generalCount: Int = 0,
+    val generalBytes: Long = 0,
     val months: List<MonthBucket> = emptyList()
 ) {
     val reclaimableBytes: Long get() = similarBytes + blurryBytes + screenshotBytes
@@ -101,6 +103,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 screenshotBytes = shots.sumOf { it.sizeBytes },
                 pendingCount = pending.size,
                 pendingBytes = pending.sumOf { it.sizeBytes },
+                generalCount = rows.count { !it.isReviewed },
+                generalBytes = rows.filter { !it.isReviewed }.sumOf { it.sizeBytes },
                 months = monthMap.entries.sortedByDescending { it.key }
                     .map { MonthBucket(it.key, it.value[0], monthBytes[it.key] ?: 0L) }
             )
@@ -162,6 +166,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 Category.MONTH -> rows.filter {
                     !it.isReviewed && com.sovit.pixsweep.util.monthLabel(it.dateTaken) == monthLabel
                 }.sortedByDescending { it.dateTaken }.take(30).map { QueueItem(it) }
+                // 전체 사진 정리: every unreviewed photo, newest first, no session cap, no quota
+                Category.GENERAL -> rows.filter { !it.isReviewed }
+                    .sortedByDescending { it.dateTaken }.map { QueueItem(it) }
             }
             _queue.value = items
             _undoStack.value = emptyList()

@@ -34,4 +34,9 @@
     <string name="watch_ad">Watch video · +10</string>
     <string name="go_premium_adfree">Remove all ads with Premium</string>
     <string name="quota_left">Smart cleanup left today: %1$d</string>
+    <string name="general_title">Clean all photos</string>
+    <string name="general_unlimited">unlimited</string>
+    <string name="notify_channel">Cleanup reminders</string>
+    <string name="notify_title">Your gallery needs a sweep</string>
+    <string name="notify_body">%1$d photos unreviewed — about %2$s you can free up now</string>
 </resources>

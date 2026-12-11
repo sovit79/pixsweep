@@ -33,5 +33,10 @@
     <string name="quota_body">短い動画を見ると、本日の整理が+10回追加されます。プレミアムなら広告なしで無制限。</string>
     <string name="watch_ad">動画を見る · +10</string>
     <string name="go_premium_adfree">プレミアムで広告なし</string>
-    <string name="quota_left">本日の残りスマート整理: %1$d</string>
+    <string name="quota_left">本日残りスマート整理: %1$d</string>
+    <string name="general_title">写真をまとめて整理</string>
+    <string name="general_unlimited">無制限</string>
+    <string name="notify_channel">整理のリマインダー</string>
+    <string name="notify_title">ギャラリーのお手入れ時間です</string>
+    <string name="notify_body">未整理の写真 %1$d枚 — 今なら約%2$sを確保できます</string>
 </resources>

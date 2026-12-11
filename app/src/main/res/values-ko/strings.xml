@@ -34,4 +34,9 @@
     <string name="watch_ad">영상 보고 +10회</string>
     <string name="go_premium_adfree">Premium으로 광고 없이 이용</string>
     <string name="quota_left">오늘 남은 스마트 정리: %1$d</string>
+    <string name="general_title">전체 사진 정리</string>
+    <string name="general_unlimited">무제한</string>
+    <string name="notify_channel">정리 알림</string>
+    <string name="notify_title">갤러리 정리할 시간이에요</string>
+    <string name="notify_body">미정리 사진 %1$d장 — 지금 약 %2$s를 확보할 수 있어요</string>
 </resources>

@@ -21,6 +21,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // ask for notification permission once (API 33+), after media permission exists
+        if (Build.VERSION.SDK_INT >= 33 &&
+            androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
+            != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 99)
+        }
+        if (intent?.getBooleanExtra("notify_test", false) == true) {
+            com.sovit.pixsweep.notify.ReminderWorker.fireNow(this)
+        }
         setContent {
             PixSweepTheme {
                 AppRoot(viewModel)
