@@ -18,8 +18,8 @@ object ThumbDecode {
     const val HASH_H = 8
     const val BLUR_EDGE = 128
 
-    /** Returns (dHash, blurScore) or null when the item can't be decoded. */
-    fun analyze(resolver: ContentResolver, uri: String): Pair<Long, Float>? {
+    /** Returns (dHash, blurScore, qualityScore) or null when undecodable. */
+    fun analyze(resolver: ContentResolver, uri: String): Triple<Long, Float, Float>? {
         val bmp: Bitmap = try {
             resolver.loadThumbnail(uri.toUri(), Size(BLUR_EDGE, BLUR_EDGE), null)
         } catch (e: Exception) {
@@ -32,8 +32,9 @@ object ThumbDecode {
             val pixels = IntArray(w * h)
             bmp.getPixels(pixels, 0, w, 0, 0, w, h)
             val blur = ImageAnalysis.blurScore(pixels, w, h)
+            val quality = ImageAnalysis.qualityScore(blur, w, h, pixels)
             val hashPixels = sampleNearest(pixels, w, h, HASH_W, HASH_H)
-            ImageAnalysis.dHash(hashPixels) to blur
+            Triple(ImageAnalysis.dHash(hashPixels), blur, quality)
         } finally {
             bmp.recycle()
         }

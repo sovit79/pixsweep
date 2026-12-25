@@ -25,6 +25,8 @@ data class PhotoEntity(
     @ColumnInfo(name = "d_hash") val dHash: Long = -1L,
     /** Laplacian variance; -1 until analyzed */
     @ColumnInfo(name = "blur_score") val blurScore: Float = -1f,
+    /** Combined quality (sharpness + resolution + exposure); -1 until analyzed */
+    @ColumnInfo(name = "quality_score") val qualityScore: Float = -1f,
     @ColumnInfo(name = "is_screenshot") val isScreenshot: Boolean = false,
     @ColumnInfo(name = "is_reviewed") val isReviewed: Boolean = false,
     @ColumnInfo(name = "pending_trash") val pendingTrash: Boolean = false

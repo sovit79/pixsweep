@@ -40,11 +40,11 @@ class AnalysisWorker(context: Context, params: WorkerParameters) :
                         val result = ThumbDecode.analyze(resolver, row.contentUri)
                         if (result != null) {
                             dao.upsertAll(
-                                listOf(row.copy(dHash = result.first, blurScore = result.second))
+                                listOf(row.copy(dHash = result.first, blurScore = result.second, qualityScore = result.third))
                             )
                         } else {
                             // Mark undecodable so the loop terminates
-                            dao.upsertAll(listOf(row.copy(dHash = 0L, blurScore = 1000f)))
+                            dao.upsertAll(listOf(row.copy(dHash = 0L, blurScore = 1000f, qualityScore = 0f)))
                         }
                     }
                 }.awaitAll()

@@ -19,6 +19,7 @@ interface PhotoDao {
     @Query(
         """SELECT media_id AS mediaId, content_uri AS contentUri, date_taken AS dateTaken,
            size_bytes AS sizeBytes, d_hash AS dHash, blur_score AS blurScore,
+           quality_score AS qualityScore,
            is_screenshot AS isScreenshot, is_reviewed AS isReviewed,
            pending_trash AS pendingTrash
            FROM photo_analysis WHERE d_hash != -1"""
@@ -67,6 +68,7 @@ data class PhotoRow(
     val sizeBytes: Long,
     val dHash: Long,
     val blurScore: Float,
+    val qualityScore: Float,
     val isScreenshot: Boolean,
     val isReviewed: Boolean,
     val pendingTrash: Boolean

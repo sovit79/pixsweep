@@ -60,6 +60,22 @@ object ImageAnalysis {
         return ((sqSum / count) - mean * mean).toFloat()
     }
 
+    /**
+     * Overall quality score: sharpness (blur variance) + resolution bonus +
+     * exposure balance. Used to pick the best photo inside a similar cluster.
+     */
+    fun qualityScore(blur: Float, width: Int, height: Int, pixels: IntArray): Float {
+        if (width < 3 || height < 3 || pixels.isEmpty()) return blur
+        val mp = (width.toLong() * height.toLong()) / 1_000_000.0
+        val resolutionBonus = (mp.coerceAtMost(12.0) / 12.0).toFloat() * 40f
+        // brightness balance: mean luma near mid-grey (128) is better
+        var sum = 0L
+        for (p in pixels) sum += luma(p)
+        val mean = sum.toDouble() / pixels.size
+        val exposureBonus = (1.0 - kotlin.math.abs(mean - 128.0) / 128.0).coerceIn(0.0, 1.0).toFloat() * 20f
+        return blur + resolutionBonus + exposureBonus
+    }
+
     /** Bucket names that indicate screenshots across OEM/locale variants. */
     private val screenshotBuckets = setOf(
         "screenshots", "스크린샷", "画面截图", "スクリーンショット",

@@ -61,6 +61,7 @@ class ClustererTest {
 
     private fun row(id: Long, hash: Long, date: Long, blur: Float, size: Long = 1_000_000) =
         PhotoRow(id, "content://media/external/images/media/$id", date, size, hash, blur,
+            qualityScore = -1f,
             isScreenshot = false, isReviewed = false, pendingTrash = false)
 
     @Test fun `bursts within an hour cluster but distant identical frames do not`() {

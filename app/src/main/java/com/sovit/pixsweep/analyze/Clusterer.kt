@@ -62,8 +62,10 @@ object Clusterer {
         val items = ArrayList<QueueItem>()
         for (g in groups) {
             if (g.size < 2) continue
-            val best = g.maxByOrNull { it.blurScore }
-            val ordered = g.sortedBy { it.blurScore } // worst first, best last
+            fun score(p: PhotoRow): Float =
+                if (p.qualityScore >= 0f) p.qualityScore else p.blurScore
+            val best = g.maxByOrNull { score(it) }
+            val ordered = g.sortedBy { score(it) } // worst first, best last
             val ids = g.map { it.mediaId }
             for (p in ordered) {
                 items.add(QueueItem(p, g.size, p.mediaId == best?.mediaId, ids))
