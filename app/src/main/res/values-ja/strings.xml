@@ -39,4 +39,15 @@
     <string name="notify_channel">整理のリマインダー</string>
     <string name="notify_title">ギャラリーのお手入れ時間です</string>
     <string name="notify_body">未整理の写真 %1$d枚 — 今なら約%2$sを確保できます</string>
+    <string name="rate_entry">★ PixSweepを評価</string>
+    <string name="rate_title">PixSweepはいかがですか?</string>
+    <string name="rate_submit">評価を送信</string>
+    <string name="rate_later">後で</string>
+    <string name="rate_thanks">★ %1$sつ、ありがとうございます!</string>
+    <string name="feedback_title">改善点を教えてください</string>
+    <string name="feedback_intro">PixSweepを%1$d★と評価いただきました。メールアプリで下書きが開き、送信するまで送信されません。</string>
+    <string name="feedback_hint">例: スキャンが遅い / 写真の分類が間違っている…</string>
+    <string name="feedback_send">メールアプリで書く</string>
+    <string name="feedback_cancel">キャンセル</string>
+    <string name="feedback_saved">フィードバックをアプリに保存しました。ありがとうございます!</string>
 </resources>

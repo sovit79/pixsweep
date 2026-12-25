@@ -39,4 +39,15 @@
     <string name="notify_channel">정리 알림</string>
     <string name="notify_title">갤러리 정리할 시간이에요</string>
     <string name="notify_body">미정리 사진 %1$d장 — 지금 약 %2$s를 확보할 수 있어요</string>
+    <string name="rate_entry">★ PixSweep 별점 주기</string>
+    <string name="rate_title">PixSweep 어떠셨나요?</string>
+    <string name="rate_submit">별점 보내기</string>
+    <string name="rate_later">나중에</string>
+    <string name="rate_thanks">★ %1$s개 감사합니다!</string>
+    <string name="feedback_title">고쳐줬으면 하는 점을 알려주세요</string>
+    <string name="feedback_intro">%1$d★로 평가해 주셨네요. 아쉬운 점을 알려주세요. 메일 앱에서 작성 화면이 열리고, 거기서 보내기 전까지 전송되지 않습니다.</string>
+    <string name="feedback_hint">예: 스캔이 느려요 / 사진이 잘못 분류됐어요…</string>
+    <string name="feedback_send">메일 앱으로 쓰기</string>
+    <string name="feedback_cancel">취소</string>
+    <string name="feedback_saved">피드백을 앱에 저장했습니다. 감사합니다!</string>
 </resources>

@@ -31,6 +31,7 @@ class MainActivity : ComponentActivity() {
         if (intent?.getBooleanExtra("notify_test", false) == true) {
             com.sovit.pixsweep.notify.ReminderWorker.fireNow(this)
         }
+        com.sovit.pixsweep.ui.RatingState.onLaunch(applicationContext)
         setContent {
             PixSweepTheme {
                 AppRoot(viewModel)

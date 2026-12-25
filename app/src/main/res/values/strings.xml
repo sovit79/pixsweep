@@ -39,4 +39,15 @@
     <string name="notify_channel">Cleanup reminders</string>
     <string name="notify_title">Your gallery needs a sweep</string>
     <string name="notify_body">%1$d photos unreviewed — about %2$s you can free up now</string>
+    <string name="rate_entry">★ Rate PixSweep</string>
+    <string name="rate_title">How is PixSweep working for you?</string>
+    <string name="rate_submit">Send rating</string>
+    <string name="rate_later">Later</string>
+    <string name="rate_thanks">Thanks for the ★: %1$s</string>
+    <string name="feedback_title">Tell us what to fix</string>
+    <string name="feedback_intro">You rated PixSweep %1$d★. What should we improve? Your note opens in your mail app — nothing is sent until you tap Send there.</string>
+    <string name="feedback_hint">e.g. The scan is slow / a photo is miscategorized…</string>
+    <string name="feedback_send">Write in mail app</string>
+    <string name="feedback_cancel">Cancel</string>
+    <string name="feedback_saved">Feedback saved in the app. Thanks!</string>
 </resources>

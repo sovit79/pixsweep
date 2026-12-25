@@ -39,4 +39,15 @@
     <string name="notify_channel">Recordatorios de limpieza</string>
     <string name="notify_title">Tu galería necesita un repaso</string>
     <string name="notify_body">%1$d fotos sin revisar — puedes liberar unos %2$s ahora</string>
+    <string name="rate_entry">★ Valora PixSweep</string>
+    <string name="rate_title">¿Qué tal va PixSweep?</string>
+    <string name="rate_submit">Enviar valoración</string>
+    <string name="rate_later">Más tarde</string>
+    <string name="rate_thanks">¡Gracias por los ★: %1$s!</string>
+    <string name="feedback_title">Cuéntanos qué arreglar</string>
+    <string name="feedback_intro">Valoraste PixSweep con %1$d★. ¿Qué deberíamos mejorar? Tu nota se abre en tu app de correo — no se envía nada hasta que toques Enviar allí.</string>
+    <string name="feedback_hint">Ej.: el escaneo es lento / una foto está mal clasificada…</string>
+    <string name="feedback_send">Escribir en la app de correo</string>
+    <string name="feedback_cancel">Cancelar</string>
+    <string name="feedback_saved">Comentario guardado en la app. ¡Gracias!</string>
 </resources>

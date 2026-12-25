@@ -38,8 +38,28 @@ fun DoneScreen(
     var adShown by remember { mutableStateOf(false) }
     androidx.activity.compose.BackHandler { onHome() }
 
+    // 별점 흐름 (택시·VidWall 선례): 세션 완료 3회 이상이면 자동 팝업, 아래 버튼으로 수동 개시 가능.
+    // 전면광고(600ms 뒤)와 겹치지 않도록 1.2초 늦춰 띄운다. 다이얼로그는 기기 판정 없음.
+    val activity = context as? android.app.Activity
+    var rateDialog by remember { mutableStateOf(false) }
+    var feedbackStars by remember { mutableStateOf<Int?>(null) }
+    var rateStatus by remember { mutableStateOf<String?>(null) }
+
+    fun onRateStars(stars: Int) {
+        com.sovit.pixsweep.ui.RatingState.markRated(context, stars)
+        com.sovit.pixsweep.ui.RatingState.markAsked(context)
+        rateDialog = false
+        if (stars >= 4) {
+            activity?.let { com.sovit.pixsweep.ui.requestPlayReview(it) }
+            rateStatus = context.getString(R.string.rate_thanks, "★".repeat(stars))
+        } else {
+            feedbackStars = stars
+        }
+    }
+
     // Interstitial after a cleanup session (free tier only), once per visit here.
     LaunchedEffect(Unit) {
+        com.sovit.pixsweep.ui.RatingState.onSessionDone(context)
         if (!premium && !adShown) {
             adShown = true
             delay(600)
@@ -47,6 +67,8 @@ fun DoneScreen(
                 context as? android.app.Activity
             )
         }
+        delay(1200)
+        if (com.sovit.pixsweep.ui.RatingState.shouldPrompt(context)) rateDialog = true
     }
 
     Box(
@@ -93,6 +115,39 @@ fun DoneScreen(
             ) {
                 Text(stringResource(R.string.dashboard), fontSize = 16.sp)
             }
+            Spacer(Modifier.height(6.dp))
+            TextButton(
+                onClick = { rateDialog = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.rate_entry), fontSize = 14.sp, color = BrandGreen)
+            }
+            if (rateStatus != null) {
+                Spacer(Modifier.height(2.dp))
+                Text(rateStatus!!, fontSize = 13.sp, color = BrandGreen)
+            }
         }
+    }
+
+    if (rateDialog) {
+        com.sovit.pixsweep.ui.RatingStarsDialog(
+            onDismiss = {
+                com.sovit.pixsweep.ui.RatingState.markAsked(context)
+                rateDialog = false
+            },
+            onSubmit = { onRateStars(it) },
+        )
+    }
+    feedbackStars?.let { stars ->
+        com.sovit.pixsweep.ui.RatingFeedbackDialog(
+            stars = stars,
+            onDismiss = { feedbackStars = null },
+            onSend = { text ->
+                com.sovit.pixsweep.ui.RatingState.saveFeedback(context, stars, text)
+                com.sovit.pixsweep.ui.sendFeedbackMail(context, stars, text)
+                feedbackStars = null
+                rateStatus = context.getString(R.string.feedback_saved)
+            },
+        )
     }
 }
