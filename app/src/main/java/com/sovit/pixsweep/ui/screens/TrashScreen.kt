@@ -45,6 +45,7 @@ fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
     androidx.activity.compose.BackHandler { onBack() }
 
     var showDenied by remember { mutableStateOf(false) }
+    var showUnsupported by remember { mutableStateOf(false) }
     val trashLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
@@ -119,6 +120,11 @@ fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             Button(
                 onClick = {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                        // MediaStore trash/delete requests only exist from Android 11 (API 30).
+                        showUnsupported = true
+                        return@Button
+                    }
                     val uris: List<Uri> = vm.pendingUris()
                     if (uris.isEmpty()) return@Button
                     try {
@@ -129,6 +135,8 @@ fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
                             IntentSenderRequest.Builder(pendingIntent.intentSender).build()
                         )
                     } catch (e: Exception) {
+                        showDenied = true
+                    } catch (e: LinkageError) {
                         showDenied = true
                     }
                 },
@@ -144,6 +152,13 @@ fun TrashScreen(vm: AppViewModel, onBack: () -> Unit) {
             if (showDenied) {
                 Text(
                     "⚠ " + stringResource(R.string.review_trash),
+                    fontSize = 13.sp, color = BrandPink, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                )
+            }
+            if (showUnsupported) {
+                Text(
+                    "⚠ " + stringResource(R.string.trash_requires_android11),
                     fontSize = 13.sp, color = BrandPink, textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 )

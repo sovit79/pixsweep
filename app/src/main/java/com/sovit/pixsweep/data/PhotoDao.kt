@@ -15,14 +15,18 @@ interface PhotoDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIfMissing(photos: List<PhotoEntity>)
 
-    /** Light projection used for stats & queue building — avoids pulling full entities. */
+    /**
+     * Light projection used for stats & queue building — avoids pulling full entities.
+     * d_hash = -1 unanalyzed, -2 undecodable (excluded from stats/queues so a failed
+     * decode never becomes a deletion candidate). Real hashes may be negative.
+     */
     @Query(
         """SELECT media_id AS mediaId, content_uri AS contentUri, date_taken AS dateTaken,
            size_bytes AS sizeBytes, d_hash AS dHash, blur_score AS blurScore,
            quality_score AS qualityScore,
            is_screenshot AS isScreenshot, is_reviewed AS isReviewed,
            pending_trash AS pendingTrash
-           FROM photo_analysis WHERE d_hash != -1"""
+           FROM photo_analysis WHERE d_hash != -1 AND d_hash != -2"""
     )
     fun observeAnalyzed(): Flow<List<PhotoRow>>
 
@@ -44,21 +48,24 @@ interface PhotoDao {
     @Query("UPDATE photo_analysis SET is_reviewed = :reviewed, pending_trash = :pending WHERE media_id = :id")
     suspend fun setDecision(id: Long, reviewed: Boolean, pending: Boolean)
 
+    /** Callers must chunk to <= SAFE_BIND_CHUNK ids (SQLite 999 bind-variable limit). */
     @Query("DELETE FROM photo_analysis WHERE media_id IN (:ids)")
     suspend fun deleteByIds(ids: List<Long>)
-
-    /** Remove rows for media that no longer exists in MediaStore. */
-    @Query("DELETE FROM photo_analysis WHERE media_id NOT IN (:liveIds)")
-    suspend fun deleteMissingExcept(liveIds: List<Long>)
 
     @Query("SELECT media_id FROM photo_analysis")
     suspend fun allIds(): List<Long>
 
-    @Query("SELECT COUNT(*) FROM photo_analysis WHERE is_reviewed = 0")
+    /** Same filter as observeAnalyzed(): undecodable rows (-2) must not drive reminders. */
+    @Query("SELECT COUNT(*) FROM photo_analysis WHERE is_reviewed = 0 AND d_hash != -1 AND d_hash != -2")
     suspend fun countUnreviewed(): Int
 
-    @Query("SELECT COALESCE(SUM(size_bytes), 0) FROM photo_analysis WHERE is_reviewed = 0")
+    @Query("SELECT COALESCE(SUM(size_bytes), 0) FROM photo_analysis WHERE is_reviewed = 0 AND d_hash != -1 AND d_hash != -2")
     suspend fun sumUnreviewedBytes(): Long
+
+    companion object {
+        /** Conservative chunk size under SQLite's 999 bind-variable limit (Android 10/11). */
+        const val SAFE_BIND_CHUNK = 500
+    }
 }
 
 data class PhotoRow(

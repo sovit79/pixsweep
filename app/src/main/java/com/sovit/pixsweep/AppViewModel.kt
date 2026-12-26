@@ -218,7 +218,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun confirmTrashed() {
         viewModelScope.launch {
             val ids = photos.value.filter { it.pendingTrash }.map { it.mediaId }
-            dao.deleteByIds(ids)
+            for (chunk in ids.chunked(PhotoDao.SAFE_BIND_CHUNK)) {
+                dao.deleteByIds(chunk)
+            }
         }
     }
 

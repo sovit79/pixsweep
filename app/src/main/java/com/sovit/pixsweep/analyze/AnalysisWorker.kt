@@ -43,8 +43,10 @@ class AnalysisWorker(context: Context, params: WorkerParameters) :
                                 listOf(row.copy(dHash = result.first, blurScore = result.second, qualityScore = result.third))
                             )
                         } else {
-                            // Mark undecodable so the loop terminates
-                            dao.upsertAll(listOf(row.copy(dHash = 0L, blurScore = 1000f, qualityScore = 0f)))
+                            // Mark undecodable (-2) so the loop terminates, but keep it out of
+                            // stats/queues: dHash 0 would cluster with other failed decodes as
+                            // "similar" and recommend deleting photos we could not even read.
+                            dao.upsertAll(listOf(row.copy(dHash = UNDECODABLE, blurScore = 0f, qualityScore = 0f)))
                         }
                     }
                 }.awaitAll()
@@ -59,6 +61,8 @@ class AnalysisWorker(context: Context, params: WorkerParameters) :
     }
 
     companion object {
+        /** d_hash sentinel: thumbnail could not be decoded (excluded from observeAnalyzed). */
+        const val UNDECODABLE = -2L
         private const val BATCH = 64
         private const val INITIAL = "pixsweep-initial"
         private const val PERIODIC = "pixsweep-periodic"

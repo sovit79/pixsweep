@@ -28,6 +28,7 @@
     <string name="done">¡Listo!</string>
     <string name="session_done">Liberaste %1$s en esta sesión</string>
     <string name="review_trash">Revisa antes de borrar — las fotos van a la Papelera del sistema y se pueden recuperar.</string>
+    <string name="trash_requires_android11">Mover fotos a la Papelera requiere Android 11 o superior. Bórralas desde la app de galería.</string>
     <string name="select_more_photos">Añadir más fotos</string>
     <string name="quota_title">Gratuitos diarios agotados</string>
     <string name="quota_body">Mira un vídeo corto para sumar +10 sesiones hoy, o hazte Premium sin límites ni anuncios.</string>

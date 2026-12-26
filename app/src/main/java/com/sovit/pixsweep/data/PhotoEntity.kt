@@ -21,7 +21,7 @@ data class PhotoEntity(
     @ColumnInfo(name = "date_modified") val dateModified: Long,
     @ColumnInfo(name = "size_bytes") val sizeBytes: Long,
     @ColumnInfo(name = "bucket_name") val bucketName: String,
-    /** 64-bit dHash; -1 until analyzed */
+    /** 64-bit dHash; -1 until analyzed, -2 undecodable (may be negative for real hashes) */
     @ColumnInfo(name = "d_hash") val dHash: Long = -1L,
     /** Laplacian variance; -1 until analyzed */
     @ColumnInfo(name = "blur_score") val blurScore: Float = -1f,

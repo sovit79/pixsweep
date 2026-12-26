@@ -28,6 +28,7 @@
     <string name="done">完了!</string>
     <string name="session_done">このセッションで%1$sを整理しました</string>
     <string name="review_trash">削除前に確認 — 写真はシステムのゴミ箱に入り復元できます。</string>
+    <string name="trash_requires_android11">写真をごみ箱へ移動するには Android 11 以降が必要です。ギャラリーアプリから削除してください。</string>
     <string name="select_more_photos">写真を追加選択</string>
     <string name="quota_title">本日の無料グループを使い切りました</string>
     <string name="quota_body">短い動画を見ると、本日の整理が+10回追加されます。プレミアムなら広告なしで無制限。</string>

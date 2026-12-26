@@ -66,8 +66,14 @@ class MediaScanner(
             if (batch.isNotEmpty()) dao.insertIfMissing(batch)
             // Prune photos the user deleted outside the app (only when we actually got a list,
             // otherwise a permission-restricted empty query would wipe the DB).
+            // Diff in Kotlin and delete in chunks: a single `NOT IN (:liveIds)` binds one
+            // variable per id and throws "too many SQL variables" past SQLite's 999 limit.
             if (live.isNotEmpty()) {
-                dao.deleteMissingExcept(live)
+                val liveSet = live.toHashSet()
+                val stale = dao.allIds().filterNot { it in liveSet }
+                for (chunk in stale.chunked(PhotoDao.SAFE_BIND_CHUNK)) {
+                    dao.deleteByIds(chunk)
+                }
             }
             onProgress(total, total)
             live.size

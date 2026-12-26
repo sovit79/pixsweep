@@ -28,6 +28,7 @@
     <string name="done">Done!</string>
     <string name="session_done">You cleared %1$s from this session</string>
     <string name="review_trash">Review before deleting — photos go to the system Trash and can be recovered.</string>
+    <string name="trash_requires_android11">Moving photos to the Trash requires Android 11 or newer. Delete them from your gallery app instead.</string>
     <string name="select_more_photos">Add more photos</string>
     <string name="quota_title">Daily free groups used up</string>
     <string name="quota_body">Watch a short video to unlock +10 more cleanup sessions today, or go Premium for unlimited, ad-free cleanup.</string>
