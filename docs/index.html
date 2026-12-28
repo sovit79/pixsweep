@@ -27,6 +27,13 @@ li{margin:8px 0}
 .card:hover{border-color:var(--orange)}
 .card b{display:block;font-size:17px;color:var(--amber)}
 .card span{color:var(--dim);font-size:14.5px}
+.phbanner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel);border:1px solid var(--orange);border-radius:14px;padding:16px 20px;margin:18px 0 4px}
+.phbanner .txt{min-width:0}
+.phbanner b{display:block;font-size:17px;color:var(--amber)}
+.phbanner span{color:var(--dim);font-size:14.5px}
+.phbanner a.phbtn{flex:0 0 auto;background:var(--orange);color:#0A1628;text-decoration:none;font-weight:800;font-size:15px;padding:11px 20px;border-radius:10px;white-space:nowrap}
+.phbanner a.phbtn:hover{background:var(--amber)}
+@media(max-width:520px){.phbanner{flex-direction:column;align-items:stretch;text-align:left}.phbanner a.phbtn{text-align:center}}
 footer{margin:44px 0 32px;padding-top:18px;border-top:1px solid var(--stroke);color:var(--dim);font-size:14px}
 footer a{color:var(--dim);margin-right:14px}
 </style>
@@ -47,6 +54,14 @@ footer a{color:var(--dim);margin-right:14px}
 
   <h1>PixSweep — docs</h1>
   <p class="lede">PixSweep is an Android app that groups near-duplicate photos, blurry shots and screenshots, then lets you review them one at a time: swipe left to delete, swipe right to keep.</p>
+
+  <div class="phbanner">
+    <div class="txt">
+      <b>Launching on Product Hunt today</b>
+      <span>PixSweep is live on Product Hunt — upvotes help more Android users find it.</span>
+    </div>
+    <a class="phbtn" href="https://www.producthunt.com/products/pixsweep" target="_blank" rel="noopener">Upvote on Product Hunt</a>
+  </div>
 
   <a class="card" href="guide-swipe-photo-cleaner.html">
     <b>Swipe photo cleaner apps compared (2026)</b>
